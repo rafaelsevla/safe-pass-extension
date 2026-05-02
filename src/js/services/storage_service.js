@@ -8,4 +8,14 @@ const getSessionStorage = async (key) => {
   })
 }
 
-export { setSessionStorage, getSessionStorage }
+const clearSessionStorage = async (key) => {
+  return new Promise(resolve => {
+    chrome.storage.session.remove([key], () => resolve())
+  })
+}
+
+export {
+  setSessionStorage,
+  getSessionStorage,
+  clearSessionStorage
+}

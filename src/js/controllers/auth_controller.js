@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
-import { setSessionStorage } from "../services/storage_service"
+import { setSessionStorage, clearSessionStorage } from "../services/storage_service"
 
 class AuthController extends Controller {
   static targets = ['flash', 'email', 'password']
@@ -32,6 +32,11 @@ class AuthController extends Controller {
     } catch (error) {
       console.error(error)
     }
+  }
+
+  async signOut() {
+    await clearSessionStorage('token')
+    Turbo.visit('/frames/signin.html', { frame: 'app' })
   }
 }
 
