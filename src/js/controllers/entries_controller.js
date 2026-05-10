@@ -28,6 +28,10 @@ class EntriesController extends Controller {
   updateMain({ params }) {
     this.mainTarget.innerHTML = main(params.entry)
   }
+
+  navigateToLogin({ params }) {
+    chrome.tabs.create({url: params.entry.url})
+  }
 }
 
 export default EntriesController
