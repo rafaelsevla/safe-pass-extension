@@ -37,7 +37,7 @@ class EntriesController extends Controller {
     try {
       parsedUrl = new URL(activeTab.url)
     } catch(error) {
-      console.error('Invalide URL in activeTab: ', error)
+      console.error('Invalid URL in activeTab: ', error)
     }
 
     const activeEntry = entries.find(entry => entry.url.includes(parsedUrl.hostname))
@@ -69,10 +69,10 @@ class EntriesController extends Controller {
     try {
       parsedUrl = new URL(activeTab.url)
     } catch(error) {
-      console.error('Invalide URL in activeTab: ', error)
+      console.error('Invalid URL in activeTab: ', error)
     }
 
-    const activeEntry = params.entry.url == parsedUrl.href
+    const activeEntry = params.entry.url.includes(parsedUrl.host)
 
     if (activeEntry) {
       chrome.tabs.sendMessage(activeTab.id, {
