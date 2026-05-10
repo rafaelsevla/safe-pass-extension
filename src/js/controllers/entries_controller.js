@@ -1,6 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 import { getSessionStorage } from '../services/storage_service'
+import fetchEntries from "../services/fetch_entries_service"
 
 class EntriesController extends Controller {
   static targets = ['sidebar', 'main']
@@ -12,6 +13,10 @@ class EntriesController extends Controller {
       document.dispatchEvent(new CustomEvent('auth:signOut'))
       return
     }
+
+   const entries = await fetchEntries()
+
+   console.log(entries)
   }
 }
 
